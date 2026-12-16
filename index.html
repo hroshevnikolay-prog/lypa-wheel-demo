@@ -119,7 +119,7 @@ details li:first-child{border-top:0}
 
   <section id="v-redeem" class="view"></section>
 
-  <p class="fine">Це демо: дані зберігаються лише у вашому браузері. У робочій версії подарунок обирає сервер, а дані лежать у спільній базі закладу. Назва, кольори, логотип, подарунки та шанси налаштовуються під ваш заклад.</p>
+  <p class="fine">Це демо: QR-код відкриває тікет прямо на телефоні гостя, а дані зберігаються лише в браузері цього пристрою. У робочій версії подарунок обирає сервер, а дані лежать у спільній базі закладу. Назва, кольори, логотип, подарунки та шанси налаштовуються під ваш заклад.</p>
 </div>
 
 <div id="rvWrap"><canvas id="rv"></canvas><button id="rvBtn">Чудово</button></div>
@@ -2894,6 +2894,28 @@ function qrImg(text) {
   catch (e) { return '<div class="qrfail">QR</div>'; }
 }
 
+
+/* ---------- QR-посилання: дані тікета передаються в адресі, сервер не потрібен ---------- */
+let guestMsg = '';
+const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
+const baseUrl = () => location.href.split('#')[0].split('?')[0];
+const ticketUrl = t => baseUrl() + '#t=' + b64e({ c: t.code, t: t.table, s: t.sum, a: t.createdAt });
+function openFromHash() {
+  const m = /[#&]t=([^&]+)/.exec(location.hash); if (!m) return false;
+  try { history.replaceState(null, '', baseUrl()); } catch (e) {}
+  G = blank();
+  let p; try { p = b64d(m[1]); } catch (e) { guestMsg = 'Це посилання пошкоджене. Попросіть офіціанта показати QR ще раз.'; return true; }
+  if (!p || !p.c) { guestMsg = 'Це посилання пошкоджене. Попросіть офіціанта показати QR ще раз.'; return true; }
+  let t = DB.tickets.find(x => x.code === p.c);
+  if (t && t.status === 'used') { guestMsg = 'Цей QR уже використано. Один QR дає один спін.'; return true; }
+  if (!t) {
+    if (Date.now() > p.a + TTL) { guestMsg = 'Цей QR більше не діє. Попросіть офіціанта створити новий.'; return true; }
+    t = { id: uid(), code: p.c, table: p.t, sum: p.s, createdAt: p.a, status: 'new' }; DB.tickets.unshift(t); save();
+  } else if (tStatus(t) === 'expired') { guestMsg = 'Цей QR більше не діє. Попросіть офіціанта створити новий.'; return true; }
+  G = Object.assign(blank(), { ticketId: t.id, stage: 'phone' }); guestMsg = ''; return true;
+}
+
 function renderWaiter() {
   const t = DB.tickets.find(x => x.id === wCur), st = t && tStatus(t);
   let ticket = '';
@@ -2901,7 +2923,7 @@ function renderWaiter() {
     <div class="card">
       <h2>QR для столу ${t.table}</h2>
       <p class="lead">Покажіть його гостю. Діє ще <b class="mono" data-exp="${t.createdAt + TTL}" data-fmt="ms">${fmtMS(t.createdAt + TTL - nowT())}</b></p>
-      <div class="qrbox"><div class="qr">${qrImg('https://lypa.example/spin/' + t.code)}</div>
+      <div class="qrbox"><div class="qr">${qrImg(ticketUrl(t))}</div>
         <div><div class="muted" style="font-size:14px">Код</div><div class="code">${t.code}</div></div></div>
       <div style="height:16px"></div>
       <button class="btn" data-act="scan" data-id="${t.id}">Гість сканує QR</button>
@@ -2930,7 +2952,7 @@ function renderGuest() {
   $('wheelwrap').classList.toggle('dim', !(g.stage === 'ready' || g.stage === 'spinning' || g.stage === 'done'));
   $('wheelwrap').classList.toggle('ready', g.stage === 'ready');
   if (g.stage === 'none') {
-    p.innerHTML = `<div class="card"><div class="step">Крок 2 з 3 · Гість</div><h2>Спочатку потрібен QR</h2><p class="lead">Офіціант видає його, коли сума замовлення від ${MIN} ₴.</p>
+    p.innerHTML = `<div class="card"><div class="step">Крок 2 з 3 · Гість</div><h2>${guestMsg ? 'QR не підійшов' : 'Спочатку потрібен QR'}</h2><p class="lead">${guestMsg || `Офіціант видає його, коли сума замовлення від ${MIN} ₴. Наведіть камеру телефона на QR.`}</p>
       <button class="btn ghost" data-act="gotoWaiter">Відкрити панель офіціанта</button></div>`;
   } else if (g.stage === 'phone') {
     p.innerHTML = `<div class="card"><div class="step">Крок 2 з 3 · Гість · номер телефона</div><h2>Ваш номер телефона</h2>
@@ -3054,7 +3076,10 @@ const tilt = $('tilt'), ww = $('wheelwrap');
 ww.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tilt.style.transform = `rotateX(${clamp(-y * 9, -7, 7)}deg) rotateY(${clamp(x * 9, -7, 7)}deg)`; });
 ww.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
 let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 100); }).observe(cv);
+const fromQR = openFromHash();
 renderWaiter(); renderGuest(); renderRules();
+if (fromQR) setView('guest');
+window.addEventListener('hashchange', () => { if (spin || R.on || !/[#&]t=/.test(location.hash)) return; openFromHash(); setView('guest'); });
 applyTheme(0); requestAnimationFrame(frame);
 })();
 
