@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Колесо подарунків для вашого закладу</title>
+<meta name="description" content="Гості крутять колесо, залишають номер телефону і повертаються за подарунком. Для кафе, барів і ресторанів.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eadb;--card:#fbf6ec;--ink:#3b2e22;--muted:#6f5d4a;--terra:#c07b5a;--terra-d:#8f5236;--sage:#7f8f66;--line:#e2d4bb}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(26px,6vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-bottom:22px}
+p{font-size:18px}
+.lead{font-size:20px;color:var(--muted);margin-top:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font:700 17px Onest,sans-serif;padding:15px 24px;border-radius:16px;color:#fff;background:var(--terra);box-shadow:0 5px 0 var(--terra-d)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--terra-d)}
+.vid{margin-top:34px;display:flex;justify-content:center}
+video{width:100%;max-width:340px;border-radius:28px;box-shadow:0 30px 60px rgba(60,40,15,.28);background:#241b14}
+.steps{display:grid;gap:14px}
+.step{background:var(--card);border-radius:22px;padding:22px 24px;border-left:8px solid var(--terra)}
+.step.g{border-left-color:var(--sage)}
+.step b{display:block;font-size:21px;margin-bottom:4px}
+.step span{color:var(--muted);font-size:17px}
+.list{display:grid;gap:18px}
+.list div{padding-left:22px;border-left:4px solid var(--line)}
+.list b{display:block;font-size:19px}
+.list span{color:var(--muted);font-size:17px}
+.price{display:grid;gap:14px}
+.pc{background:var(--card);border-radius:24px;padding:26px 24px;box-shadow:0 14px 30px rgba(60,40,15,.1)}
+.pc.main{background:var(--ink);color:#f6efe3}
+.pc .n{font-size:18px;font-weight:600;opacity:.8}
+.pc .v{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:6px 0 14px}
+.pc .v small{font-size:20px;font-weight:600;opacity:.75}
+.pc ul{list-style:none;padding:0;display:grid;gap:8px}
+.pc li{font-size:17px;padding-left:26px;position:relative}
+.pc li:before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:var(--terra)}
+.pc.main li:before{background:#e4a583}
+.note{margin-top:16px;font-size:16px;color:var(--muted)}
+details{background:var(--card);border-radius:18px;padding:18px 22px;margin-bottom:10px}
+summary{font-weight:600;font-size:18px;cursor:pointer}
+details p{font-size:17px;color:var(--muted);margin-top:10px}
+.cta{background:var(--ink);color:#f6efe3;border-radius:28px;padding:34px 26px;text-align:center}
+.cta h2{margin-bottom:12px}
+.cta p{color:#e2d4bb}
+.cta .btns{justify-content:center}
+footer{padding:26px 0 48px;font-size:14px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+
+<section style="padding-top:48px">
+  <h1>Гості крутять колесо і повертаються за подарунком</h1>
+  <p class="lead">Колесо подарунків для кафе, барів і ресторанів. Гість залишає номер телефону, виграє приз і має 48 годин, щоб прийти по нього.</p>
+  <div class="btns">
+    <a class="btn" href="https://hroshevnikolay-prog.github.io/lypa-wheel-demo/">Спробувати демо</a>
+    <a class="btn alt" href="#contact">Написати мені</a>
+  </div>
+  <div class="vid"><video src="demo.mp4" controls playsinline preload="metadata"></video></div>
+</section>
+
+<section>
+  <h2>Як це працює</h2>
+  <div class="steps">
+    <div class="step"><b>1. Офіціант видає колесо</b><span>Коли чек від потрібної суми (наприклад, 500 ₴), офіціант за кілька секунд створює QR для столу.</span></div>
+    <div class="step g"><b>2. Гість крутить</b><span>Наводить камеру на QR, вводить номер телефону і крутить колесо. Нічого встановлювати не треба.</span></div>
+    <div class="step"><b>3. Гість повертається</b><span>Подарунок діє 48 годин і записаний за номером. Офіціант знаходить його і натискає «Видати».</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Що отримує заклад</h2>
+  <div class="list">
+    <div><b>База телефонів гостей</b><span>Кожен гість із великим чеком залишає номер за власною згодою.</span></div>
+    <div><b>Привід повернутись</b><span>Подарунок чекає на гостя 48 годин, і це підштовхує прийти знову.</span></div>
+    <div><b>Контроль витрат</b><span>Приз видається лише після чека від вашої суми. Дорогі призи можна зробити рідкісними, а часті лишити недорогими.</span></div>
+    <div><b>Ваш бренд</b><span>Логотип, кольори, назва, призи, їхні шанси, мінімальний чек і час дії подарунка налаштовуються під ваш заклад.</span></div>
+    <div><b>Простий запуск</b><span>Працює в браузері телефона. Офіціанту потрібен лише телефон, гостю тільки камера.</span></div>
+  </div>
+</section>
+
+<section id="price">
+  <h2>Ціна і пілот</h2>
+  <div class="price">
+    <div class="pc main">
+      <div class="n">Пілот на 30 днів</div>
+      <div class="v">3 000 ₴ <small>одноразово</small></div>
+      <ul>
+        <li>налаштування під ваш бренд, призи і шанси</li>
+        <li>запуск у вашому закладі</li>
+        <li>коротке навчання офіціантів</li>
+        <li>30 днів роботи колеса</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <div class="n">Після пілоту</div>
+      <div class="v">1 000 ₴ <small>на місяць</small></div>
+      <ul>
+        <li>без річних контрактів, зупинити можна будь-коли</li>
+        <li>для мережі з двох і більше закладів знижка 20%</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note"><b>Умови пілоту.</b> Для старту потрібна передоплата 50%, решта після запуску. Якщо за 30 днів колесо вам не підійшло, ми не продовжуємо, і далі ви нічого не платите.</p>
+</section>
+
+<section>
+  <h2>Питання, які часто ставлять</h2>
+  <details><summary>Гостям треба щось встановлювати?</summary><p>Ні. Гість наводить камеру телефона на QR, відкривається сторінка, і все працює в браузері.</p></details>
+  <details><summary>Скільки мені коштуватимуть призи?</summary><p>Призи і їхні шанси обираєте ви. Наприклад, каву чи десерт можна давати частіше, а дорогий приз лише зрідка. Усе видається тільки після чека від вашої суми.</p></details>
+  <details><summary>Що з номерами гостей?</summary><p>Гість сам вводить номер і ставить позначку згоди. Номер потрібен, щоб знайти і видати подарунок, а також для акцій вашого закладу. База належить закладу.</p></details>
+  <details><summary>Це лише демо чи вже робоче рішення?</summary><p>Демо показує, як усе виглядає і працює. У робочій версії подарунки зберігаються на сервері, їх видно з будь-якого пристрою закладу, а QR працює один раз.</p></details>
+  <details><summary>Як почати?</summary><p>Напишіть мені: покажу вживу за 10 хвилин, обговоримо призи і домовимося про пілот.</p></details>
+</section>
+
+<section id="contact">
+  <div class="cta">
+    <h2>Запустимо пілот у вашому закладі?</h2>
+    <p id="cmsg">Напишіть у відповідь на повідомлення, з якого ви потрапили сюди. Покажу вживу за 10 хвилин.</p>
+    <div class="btns" id="cbtns"></div>
+  </div>
+</section>
+
+<footer>Демо працює на тестових даних. Назви закладів у відео вигадані.</footer>
+</div>
+<script>
+// Заповніть свої контакти (залиште порожнім, щоб не показувати кнопку)
+var CONTACT={telegram:"",phone:"",instagram:""};
+(function(){var b=document.getElementById('cbtns'),n=0;
+function add(t,h){var a=document.createElement('a');a.className='btn';a.href=h;a.textContent=t;b.appendChild(a);n++}
+if(CONTACT.telegram)add('Написати в Telegram','https://t.me/'+CONTACT.telegram.replace('@',''));
+if(CONTACT.phone)add('Зателефонувати','tel:'+CONTACT.phone.replace(/[^+\d]/g,''));
+if(CONTACT.instagram)add('Instagram','https://instagram.com/'+CONTACT.instagram.replace('@',''));
+if(n)document.getElementById('cmsg').textContent='Напишіть або зателефонуйте. Покажу вживу за 10 хвилин.';})();
+</script>
+</body></html>
